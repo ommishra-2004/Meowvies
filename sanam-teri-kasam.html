@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Roboto:wght@100;300;400;500;700;900&family=Sen:wght@400;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css">
+    <title>Sanam Teri Kasam - Movie Website</title>
+    <style>
+        :root {
+            --primary-color: #e50914;
+            /* Netflix Red-ish */
+            --text-color: #ffffff;
+            --bg-color: #141414;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            color: var(--text-color);
+        }
+
+        .movie-detail-container {
+            padding: 0;
+            color: var(--text-color);
+            position: relative;
+        }
+
+        /* Hero Section with Trailer */
+        .hero-section {
+            width: 100%;
+            height: 80vh;
+            position: relative;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero-section iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(to top, var(--bg-color), transparent);
+            pointer-events: none;
+        }
+
+        /* Content Layout */
+        .content-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px 60px;
+            display: flex;
+            gap: 60px;
+            align-items: flex-start;
+        }
+
+        .movie-poster-container {
+            flex-shrink: 0;
+            width: 300px;
+            position: relative;
+            top: -100px;
+            /* Overlap the hero section */
+            z-index: 10;
+        }
+
+        .movie-poster {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .movie-poster:hover {
+            transform: scale(1.02);
+        }
+
+        .watch-btn {
+            display: block;
+            width: 100%;
+            padding: 16px 0;
+            margin-top: 20px;
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 15px rgba(229, 9, 20, 0.4);
+        }
+
+        .watch-btn:hover {
+            background-color: #f40612;
+            transform: translateY(-2px);
+        }
+
+        .watch-btn i {
+            margin-right: 10px;
+        }
+
+        .movie-details {
+            flex: 1;
+            padding-top: 20px;
+        }
+
+        .movie-title {
+            font-size: 56px;
+            font-weight: 900;
+            margin: 0 0 15px;
+            font-family: 'Outfit', sans-serif;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .movie-meta {
+            display: flex;
+            gap: 25px;
+            font-size: 16px;
+            color: #a3a3a3;
+            margin-bottom: 30px;
+            align-items: center;
+        }
+
+        .movie-rating {
+            color: #46d369;
+            /* Match score color */
+            font-weight: bold;
+            border: 1px solid #46d369;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .movie-synopsis {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #d1d1d1;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .fact-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 20px;
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .fact-label {
+            display: block;
+            font-size: 14px;
+            color: #808080;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .fact-value {
+            font-size: 16px;
+            font-weight: 500;
+            color: white;
+        }
+
+        @media only screen and (max-width: 900px) {
+            .content-wrapper {
+                flex-direction: column;
+                align-items: center;
+                padding-top: 0;
+            }
+
+            .movie-poster-container {
+                width: 200px;
+                top: -50px;
+                margin-bottom: -30px;
+            }
+
+            .movie-details {
+                text-align: center;
+                padding-top: 0;
+            }
+
+            .movie-meta {
+                justify-content: center;
+            }
+
+            .facts-grid {
+                text-align: left;
+            }
+
+            .hero-section {
+                height: 50vh;
+            }
+
+            .movie-title {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar">
+        <div class="navbar-container">
+            <div class="logo-container">
+                <a href="index.html"><img id="logo" class="logo" src="img/logo.png" alt="logo"></a>
+            </div>
+            <div class="menu-container">
+                <ul class="menu-list">
+                    <li class="menu-list-item"><a href="index.html">Home</a></li>
+                    <li class="menu-list-item"><a href="movies.html">Movies</a></li>
+                    <li class="menu-list-item"><a href="series.html">Series</a></li>
+                    <li class="menu-list-item"><a href="popular.html">Popular</a></li>
+                    <li class="menu-list-item"><a href="trends.html">Trends</a></li>
+                </ul>
+            </div>
+            <div class="profile-container">
+                <img class="profile-picture" src="img/MH Miyazi.png" alt="MH Miyazi">
+                <div class="profile-text-container">
+                    <span class="profile-text">Profile</span>
+                    <i class="fas fa-caret-down"></i>
+                </div>
+                <button class="login-btn" onclick="window.location.href='login.html'">Login</button>
+                <div class="toggle">
+                    <i class="fas fa-moon toggle-icon"></i>
+                    <i class="fas fa-sun toggle-icon"></i>
+                    <div class="toggle-ball"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="movie-detail-container">
+        <!-- Hero Section with Trailer -->
+        <div class="hero-section">
+            <iframe
+                src="https://www.youtube.com/embed/XXQaKHlyC1o?autoplay=1&mute=1&controls=0&loop=1&playlist=XXQaKHlyC1o"
+                title="Sanam Teri Kasam Trailer"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+            <div class="hero-overlay"></div>
+        </div>
+
+        <div class="content-wrapper">
+            <!-- Left Column: Poster & Action -->
+            <div class="movie-poster-container">
+                <img src="img/1.jpeg" alt="Sanam Teri Kasam" class="movie-poster">
+                <a href="watch-sanam-teri-kasam.html" class="watch-btn">
+                    <i class="fas fa-play"></i> Watch Full Movie
+                </a>
+            </div>
+
+            <!-- Right Column: Details -->
+            <div class="movie-details">
+                <h1 class="movie-title">Sanam Teri Kasam</h1>
+                <div class="movie-meta">
+                    <span>2016</span>
+                    <span>2h 34m</span>
+                    <span>Romance/Musical</span>
+                    <span class="movie-rating">7.6 Match</span>
+                </div>
+
+                <p class="movie-synopsis">
+                    When Saraswati's father throws her out of the house, Inder stands by her against all odds
+                    and this brings them close to each other. However, destiny has its own plans to separate
+                    them. A musical romantic movie exploring the journey of two souls.
+                </p>
+
+                <div class="facts-grid">
+                    <div class="fact-card">
+                        <span class="fact-label">Director</span>
+                        <span class="fact-value">Radhika Rao, Vinay Sapru</span>
+                    </div>
+                    <div class="fact-card">
+                        <span class="fact-label">Cast</span>
+                        <span class="fact-value">Harshvardhan Rane, Mawra Hocane</span>
+                    </div>
+                    <div class="fact-card">
+                        <span class="fact-label">Music</span>
+                        <span class="fact-value">Himesh Reshammiya</span>
+                    </div>
+                    <div class="fact-card">
+                        <span class="fact-label">Language</span>
+                        <span class="fact-value">Hindi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
